@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/
+somfy_state.json
+last.json
+codes.json
+.pytest_cache/

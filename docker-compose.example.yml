@@ -1,0 +1,14 @@
+services:
+  rmbridge:
+    build: .
+    container_name: rmbridge
+    restart: unless-stopped
+    network_mode: host          # RM4 discovery/auth needs the LAN; the bridge binds 127.0.0.1 only
+    env_file: .env              # RMB_TOKEN=<long random string>
+    environment:
+      - RMB_HOST=192.0.2.10     # your RM4 Pro's IP (give it a fixed lease)
+      - RMB_PORT=3008
+      - RMB_DATA=/data
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/data            # somfy_state.json lives here: back it up, never fork it
